@@ -1,34 +1,113 @@
 
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سایت محمد</title>
+<title>Gaming World</title>
 <style>
+* { box-sizing: border-box; }
 body {
-    background: #101827;
-    color: white;
-    font-family: Tahoma;
-    text-align: center;
-    padding: 80px 15px;
+  margin: 0;
+  background: #080b18;
+  color: white;
+  font-family: Tahoma, sans-serif;
+  text-align: center;
 }
-h1 { color: #38bdf8; }
+header {
+  padding: 25px;
+  background: #11182c;
+  border-bottom: 2px solid #00eaff;
+}
+h1 {
+  color: #00eaff;
+  font-size: 38px;
+  text-shadow: 0 0 15px #00eaff;
+}
+nav { padding: 15px; }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 12px;
+}
+.hero { padding: 65px 15px; }
+.hero h2 { color: #a855f7; font-size: 30px; }
 button {
-    background: #0284c7;
-    color: white;
-    padding: 15px 30px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
+  background: #00d9ff;
+  color: #080b18;
+  border: 0;
+  padding: 14px 30px;
+  border-radius: 10px;
+  font-size: 17px;
+  cursor: pointer;
+}
+.games {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 25px;
+}
+.game {
+  background: #151d35;
+  border: 1px solid #00eaff;
+  border-radius: 15px;
+  padding: 25px;
+  width: 250px;
+}
+.game h3 { color: #00eaff; }
+footer {
+  padding: 25px;
+  color: #999;
 }
 </style>
 </head>
 <body>
-<h1>به سایت محمد خوش آمدید!</h1>
-<p>این اولین سایت حرفه‌ای من است 🚀</p>
-<button onclick="alert('سلام! خوش آمدی')">
-کلیک کن
+
+<header>
+<h1>🎮 GAMING WORLD</h1>
+<p>به دنیای بازی‌ها خوش آمدید</p>
+</header>
+
+<nav>
+<a href="#home">خانه</a>
+<a href="#games">بازی‌ها</a>
+<a href="#about">درباره ما</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>آماده‌ای وارد دنیای گیم بشی؟</h2>
+<p>اینجا دنیای هیجان و سرگرمیه!</p>
+<button onclick="alert('به دنیای گیمینگ خوش آمدی!')">
+شروع بازی 🚀
 </button>
+</section>
+
+<h2 id="games">🔥 بازی‌های محبوب</h2>
+<section class="games">
+<div class="game">
+<h3>🎯 Minecraft</h3>
+<p>دنیایی برای ساختن و خلاقیت</p>
+</div>
+<div class="game">
+<h3>⚔️ Fortnite</h3>
+<p>نبرد و ماجراجویی</p>
+</div>
+<div class="game">
+<h3>🚗 GTA</h3>
+<p>دنیایی پر از ماجراجویی</p>
+</div>
+</section>
+
+<section id="about">
+<h2>درباره ما</h2>
+<p>به اولین سایت گیمینگ من خوش آمدید!</p>
+</section>
+
+<footer>
+<p>ساخته شده با ❤️ توسط محمد</p>
+</footer>
+
 </body>
 </html>
