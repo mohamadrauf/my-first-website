@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>شکار هدف | Mohammad Gaming</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #090611;
+  color: white;
+  font-family: Tahoma, sans-serif;
+  text-align: center;
+}
+h1 {
+  color: #c084fc;
+  text-shadow: 0 0 15px #a855f7;
+  margin-top: 35px;
+}
+.game {
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 20px;
+}
+.info {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  color: #e9d5ff;
+  flex-wrap: wrap;
+}
+#arena {
+  height: 350px;
+  margin-top: 20px;
+  background: #160d25;
+  border: 2px solid #9333ea;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+}
+#target {
+  display: none;
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #c084fc;
+  border: 4px solid white;
+  box-shadow: 0 0 20px #a855f7;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button {
+  background: #9333ea;
+  color: white;
+  border: 0;
+  padding: 13px 25px;
+  border-radius: 10px;
+  font-size: 17px;
+  cursor: pointer;
+  margin: 15px;
+}
+button:hover { background: #a855f7; }
+</style>
+</head>
+<body>
+<h1>💜 MOHAMMAD GAMING</h1>
+<div class="game">
+  <h2>🎯 بازی شکار هدف</h2>
+  <div class="info">
+    <span>امتیاز: <b id="score">0</b></span>
+    <span>زمان: <b id="time">30</b></span>
+  </div>
+  <div id="arena">
+    <button id="target" aria-label="هدف"></button>
+  </div>
+  <button id="start">شروع بازی</button>
+  <p id="message">روی شروع بازی بزن!</p>
+</div>
+<script>
+const arena = document.getElementById("arena");
+const target = document.getElementById("target");
+const scoreText = document.getElementById("score");
+const timeText = document.getElementById("time");
+const message = document.getElementById("message");
+const start = document.getElementById("start");
+
+let score = 0;
+let time = 30;
+let timer;
+let playing = false;
+
+function moveTarget() {
+  const maxX = arena.clientWidth - target.offsetWidth;
+  const maxY = arena.clientHeight - target.offsetHeight;
+  target.style.left = Math.random() * maxX + "px";
+  target.style.top = Math.random() * maxY + "px";
+}
+
+start.addEventListener("click", () => {
+  clearInterval(timer);
+  score = 0;
+  time = 30;
+  playing = true;
+  scoreText.textContent = score;
+  timeText.textContent = time;
+  message.textContent = "هدف رو پیدا کن و بزن!";
+  start.textContent = "شروع دوباره";
+  target.style.display = "block";
+  moveTarget();
+
+  timer = setInterval(() => {
+    time--;
+    timeText.textContent = time;
+    if (time <= 0) {
+      clearInterval(timer);
+      playing = false;
+      target.style.display = "none";
+      message.textContent = "بازی تموم شد! امتیاز تو: " + score;
+    }
+  }, 1000);
+});
+
+target.addEventListener("click", () => {
+  if (!playing) return;
+  score++;
+  scoreText.textContent = score;
+  moveTarget();
+});
+</script>
+</body>
+</html>
