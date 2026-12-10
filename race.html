@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مسابقه ماشین | Gaming World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090611;color:white;font-family:Tahoma;text-align:center}
+h1{color:#c084fc}
+canvas{background:#292929;border:3px solid #a855f7;border-radius:12px;width:min(92vw,360px);height:auto;display:block;margin:15px auto}
+button{background:#9333ea;color:white;border:0;border-radius:12px;padding:13px 22px;font-size:18px;margin:7px;touch-action:none}
+.controls{display:flex;justify-content:center;gap:35px}
+</style>
+</head>
+<body>
+<h1>🏎️ مسابقه ماشین</h1>
+<p>از ماشین‌ها دوری کن و امتیاز بگیر!</p>
+<canvas id="game" width="360" height="600"></canvas>
+<h2 id="score">امتیاز: ۰</h2>
+<button onclick="start()">شروع دوباره</button>
+<div class="controls">
+<button id="right">➡️ راست</button>
+<button id="left">⬅️ چپ</button>
+</div>
+<p>کامپیوتر: کلیدهای چپ و راست</p>
+
+<script>
+const c=document.getElementById("game");
+const ctx=c.getContext("2d");
+let x=160, enemies=[], score=0, running=false, left=false, right=false, last=0;
+
+function car(x,y,color){
+ ctx.fillStyle=color;
+ ctx.fillRect(x,y,38,65);
+ ctx.fillStyle="#111";
+ ctx.fillRect(x+5,y+8,28,16);
+ ctx.fillRect(x+5,y+43,28,12);
+}
+function draw(){
+ ctx.fillStyle="#333";
+ ctx.fillRect(0,0,360,600);
+ ctx.fillStyle="white";
+ for(let y=0;y<600;y+=80)ctx.fillRect(178,y,5,40);
+ car(x,510,"#a855f7");
+ enemies.forEach(e=>car(e.x,e.y,"#ef4444"));
+}
+function start(){
+ x=160;enemies=[];score=0;running=true;last=0;
+ document.getElementById("score").textContent="امتیاز: ۰";
+ requestAnimationFrame(loop);
+}
+function loop(t){
+ if(!running)return;
+ if(!last)last=t;
+ let dt=Math.min((t-last)/16,2);last=t;
+ if(left)x-=5*dt;
+ if(right)x+=5*dt;
+ x=Math.max(8,Math.min(314,x));
+ if(Math.random()<0.025*dt)enemies.push({x:Math.floor(Math.random()*310),y:-70});
+ enemies.forEach(e=>e.y+=4*dt);
+ enemies=enemies.filter(e=>e.y<620);
+ for(const e of enemies){
+ if(x<e.x+38 && x+38>e.x && 510<e.y+65 && 575>e.y){
+ running=false;
+ ctx.fillStyle="white";ctx.font="28px Tahoma";ctx.textAlign="center";
+ ctx.fillText("بازی تمام شد!",180,300);
+ return;
+ }}
+ score++;
+ document.getElementById("score").textContent="امتیاز: "+score;
+ draw();
+ requestAnimationFrame(loop);
+}
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowLeft"||e.key==="a")left=true;
+ if(e.key==="ArrowRight"||e.key==="d")right=true;
+});
+document.addEventListener("keyup",e=>{
+ if(e.key==="ArrowLeft"||e.key==="a")left=false;
+ if(e.key==="ArrowRight"||e.key==="d")right=false;
+});
+function control(id,side){
+ const b=document.getElementById(id);
+ b.addEventListener("pointerdown",e=>{e.preventDefault();if(side==="left")left=true;else right=true;});
+ b.addEventListener("pointerup",()=>{if(side==="left")left=false;else right=false;});
+ b.addEventListener("pointerleave",()=>{if(side==="left")left=false;else right=false;});
+ b.addEventListener("pointercancel",()=>{if(side==="left")left=false;else right=false;});
+}
+control("left","left");control("right","right");
+draw();
+</script>
+</body>
+</html>
