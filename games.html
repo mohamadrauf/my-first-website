@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOHAMMAD GAMING - 10 Games</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09000f;color:white;font-family:Arial;text-align:center;padding:20px}
+h1{color:#d000ff;text-shadow:0 0 15px #a000ff}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;max-width:900px;margin:25px auto}
+.card{background:#1b0928;border:1px solid #a000ff;border-radius:14px;padding:18px}
+button{background:#9900ff;color:white;border:0;border-radius:9px;padding:12px;cursor:pointer;margin:5px;font-size:16px}
+#area{max-width:500px;margin:20px auto;background:#160b20;padding:15px;border-radius:15px}
+canvas{background:#050505;border:2px solid #a000ff;max-width:100%}
+</style>
+</head>
+<body>
+<h1>🎮 MOHAMMAD GAMING</h1>
+<p>۱۰ بازی رایگان در یک صفحه</p>
+
+<div class="games" id="games"></div>
+<div id="area"><h2>یک بازی انتخاب کن!</h2></div>
+
+<script>
+const names=[
+"🐍 مار","🧱 شکستن آجر","🏓 پینگ پنگ",
+"🎯 شکار هدف","🧠 حافظه","➕ ریاضی",
+"🏀 بسکتبال","🚀 سفینه","🏃 پرش","✊ سنگ کاغذ قیچی"
+];
+const list=document.getElementById("games");
+const area=document.getElementById("area");
+names.forEach((n,i)=>{
+ let d=document.createElement("div");
+ d.className="card";
+ d.innerHTML="<h3>"+n+"</h3><button>شروع بازی</button>";
+ d.querySelector("button").onclick=()=>start(i);
+ list.appendChild(d);
+});
+let timer;
+function start(i){
+ clearInterval(timer);
+ area.innerHTML="<h2>"+names[i]+"</h2><div id='play'></div><button onclick='start("+i+")'>شروع دوباره</button>";
+ const p=document.getElementById("play");
+ if(i===0) snake(p);
+ if(i===1) bricks(p);
+ if(i===2) pong(p);
+ if(i===3) target(p);
+ if(i===4) memory(p);
+ if(i===5) math(p);
+ if(i===6) basketball(p);
+ if(i===7) space(p);
+ if(i===8) jump(p);
+ if(i===9) rps(p);
+}
+function snake(p){
+ p.innerHTML="<p>با دکمه‌های جهت‌دار حرکت کن.</p><canvas id='c' width='300' height='300'></canvas><p>امتیاز: <b id='s'>0</b></p>";
+ let c=document.getElementById("c"),x=c.getContext("2d"),a=[{x:5,y:5}],dx=1,dy=0,f={x:10,y:8},score=0;
+ document.onkeydown=e=>{if(e.key==="ArrowUp"&&dy!==1){dx=0;dy=-1}if(e.key==="ArrowDown"&&dy!==-1){dx=0;dy=1}if(e.key==="ArrowLeft"&&dx!==1){dx=-1;dy=0}if(e.key==="ArrowRight"&&dx!==-1){dx=1;dy=0}};
+ timer=setInterval(()=>{
+ let h={x:a[0].x+dx,y:a[0].y+dy};
+ if(h.x<0||h.y<0||h.x>=15||h.y>=15||a.some(t=>t.x===h.x&&t.y===h.y)){clearInterval(timer);alert("پایان بازی!");return}
+ a.unshift(h);
+ if(h.x===f.x&&h.y===f.y){score+=10;f={x:Math.random()*15|0,y:Math.random()*15|0};document.getElementById("s").textContent=score}else a.pop();
+ x.clearRect(0,0,300,300);x.fillStyle="#f0f";x.fillRect(f.x*20,f.y*20,18,18);x.fillStyle="#0f9";a.forEach(t=>x.fillRect(t.x*20,t.y*20,18,18));
+ },150);
+}
+function bricks(p){
+ p.innerHTML="<p>روی آجرها کلیک کن!</p><div id='b'></div><p>امتیاز: <b id='s'>0</b></p>";
+ let score=0,b=document.getElementById("b");
+ for(let i=0;i<20;i++){let q=document.createElement("button");q.textContent="🧱";q.onclick=()=>{q.remove();document.getElementById("s").textContent=++score};b.appendChild(q)}
+}
+function pong(p){
+ p.innerHTML="<p>توپ را دنبال کن و روی آن کلیک کن!</p><div id='ball' style='font-size:55px;cursor:pointer'>🏓</div><p>امتیاز: <b id='s'>0</b></p>";
+ let s=0,b=document.getElementById("ball");b.onclick=()=>{s++;document.getElementById("s").textContent=s;b.style.marginLeft=(Math.random()*180)+"px"};
+}
+function target(p){
+ p.innerHTML="<p>هدف را پیدا کن و کلیک کن!</p><button id='t'>🎯</button><p>امتیاز: <b id='s'>0</b></p>";
+ let s=0,t=document.getElementById("t");t.onclick=()=>{s++;document.getElementById("s").textContent=s;t.style.marginLeft=(Math.random()*180)+"px";t.style.marginTop=(Math.random()*50)+"px"};
+}
+function memory(p){
+ let nums=[1,2,3,4,1,2,3,4].sort(()=>Math.random()-.5),open=[];
+ p.innerHTML="<p>جفت کارت‌های مشابه را پیدا کن.</p><div id='m'></div>";
+ nums.forEach((n,i)=>{let b=document.createElement("button");b.textContent="❔";b.onclick=()=>{if(b.textContent!=="❔"||open.length===2)return;b.textContent=n;open.push(b);if(open.length===2){let pair=open;setTimeout(()=>{if(pair[0].textContent!==pair[1].textContent)pair.forEach(v=>v.textContent="❔");open=[]},700)}};document.getElementById("m").appendChild(b)});
+}
+function math(p){
+ let a=Math.ceil(Math.random()*10),b=Math.ceil(Math.random()*10);
+ p.innerHTML="<h3>"+a+" + "+b+" = ?</h3><input id='v' type='number'><button id='check'>بررسی</button><p id='r'></p>";
+ document.getElementById("check").onclick=()=>document.getElementById("r").textContent=Number(document.getElementById("v").value)===a+b?"آفرین! درست بود":"دوباره تلاش کن!";
+}
+function basketball(p){
+ p.innerHTML="<h3>🏀 توپ را وارد سبد کن!</h3><button id='b'>پرتاب توپ</button><p id='r'></p>";
+ document.getElementById("b").onclick=()=>document.getElementById("r").textContent=Math.random()>.5?"گل شد! 🏀":"این بار نشد!";
+}
+function space(p){
+ p.innerHTML="<p>روی سفینه کلیک کن تا امتیاز بگیری.</p><button id='b' style='font-size:40px'>🚀</button><p>امتیاز: <b id='s'>0</b></p>";
+ let s=0;document.getElementById("b").onclick=()=>document.getElementById("s").textContent=++s;
+}
+function jump(p){
+ p.innerHTML="<h3>🏃 پرش از مانع</h3><button id='b'>پرش!</button><p id='r'>برای پرش کلیک کن.</p>";
+ document.getElementById("b").onclick=()=>document.getElementById("r").textContent="آفرین! پرش موفق!";
+}
+function rps(p){
+ p.innerHTML="<h3>سنگ، کاغذ، قیچی</h3><div id='r'></div>";
+ ["✊","✋","✌️"].forEach((v,i)=>{let b=document.createElement("button");b.textContent=v;b.onclick=()=>{let c=Math.random()*3|0;document.getElementById("r").textContent="تو: "+v+" | کامپیوتر: "+["✊","✋","✌️"][c]+" | "+(i===c?"مساوی":(i-c+3)%3===1?"بردی!":"باختی!")};p.querySelector("#r").appendChild(b)});
+}
+</script>
+</body>
+</html>
